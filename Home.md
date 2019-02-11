@@ -47,7 +47,7 @@ But now, we need to configure in manually. Following steps helps you to buildup 
 			1. OK
 
 # Configure your r_bsp
-1. Project Explorer -> "<your_project>" -> smc_gen -> r_bsp -> platform.h (double click to open)
+1. Project Explorer -> "<your_project>" -> src -> smc_gen -> r_bsp -> platform.h (double click to open)
 1. remove comment out for your environment like (if you would use RX65N):
 ```
 /* GENERIC_RX65N */
@@ -70,7 +70,57 @@ But now, we need to configure in manually. Following steps helps you to buildup 
 		1. OK
 	1. Apply and close
 
+# Generate r_bsp_config.h and r_bsp_interrupt_config.h to r_config folder
+1. Project Explorer -> "<your_project>" -> src -> smc_gen -> r_bsp -> board -> generic_xxx (you selected) -> right click -> System Explorer
+1. Copy r_bsp_config_reference.h and r_bsp_interrupt_config_reference.h
+1. Paste r_bsp_config_reference.h and r_bsp_interrupt_config_reference.h to r_config ("<your_project>" -> src -> smc_gen)
+1. Remove current r_bsp_config.h and r_bsp_interrupt_config_reference.h from r_config
+1. Rename from r_bsp_config_reference.h to r_bsp_config.h
+1. Rename from r_bsp_interrupt_config_reference.h to r_bsp_interrupt_config.h
+
 # Update your linker script
+1. Project Explorer -> "<your_project>" -> src -> linker_script.ld (drag & drop on your text editor to open)
+1. Edit linker_script.ld like following figure, and save it.
 
 <a href="https://github.com/renesas-rx/rx-driver-package/wiki/data/linker_script.png" target="_blank"><img src="https://github.com/renesas-rx/rx-driver-package/wiki/data/linker_script.png" width="480px" target="_blank"></a>
+
+* change from .ustack and .istack to :
+```
+.r_bsp_NULL 0 : AT(0)
+{
+	. += 0x100;
+	_r_bsp_NULL_end = .;
+} >RAM
+.r_bsp_ustack BLOCK(4) :
+{
+	KEEP(*(.r_bsp_ustack))
+} > RAM
+.ustack :
+{
+	_ustack = .;
+} > RAM
+.r_bsp_istack BLOCK(4) :
+{
+	KEEP(*(.r_bsp_istack))
+} >RAM
+.istack :
+{
+	_istack = .;
+} >RAM
+```
+
+* change from .exvectors to :
+```
+_exvectors_start = .;
+KEEP(*(.exvectors))
+_exvectors_end = .;
+```
+
+* change from .rvectors to :
+```
+INCLUDE ../src/smc_gen/r_bsp/mcu/all/linker_script_rvectors.inc
+```
+
+# Add any FIT Modules
+* Add any FIT Modules into your e2 studio project with similar steps as r_bsp
 
