@@ -12,3 +12,20 @@ But now, we need to configure in manually. Following steps helps you to buildup 
 
 # Create New Project at e2 studio
 
+1. execute e2 studio
+1. File -> New -> C/C++ Project
+	1. "Templates for New C/C++ Project" window
+		1. Renesas RX -> GCC for Renesas RX C/C++ Executable Project -> Next
+	1. "GCC for Renesas RX: New GCC for Renesas RX Executable Project" window
+		1. Input Project name (any) -> Next
+	1. "GCC for Renesas RX: Select toolchain, device & debug settings" window
+		1. Select your "Target Device", you can find "Target Device" printed name on chip on your board.
+		1. Select your Configuration, basically you select "Create Hardware Debug Configuration", and choose E2 Lite (or E1). -> Next
+	1. "GCC for Renesas RX: Select Coding Assistant Settings" window	
+		1. Check "Use Smart Confiscator" -> Next
+	1. "GCC for Renesas RX: Select Additional CPU Options" window	
+		1. default -> Next
+	1. "GCC for Renesas RX: Select library generator settings" window	
+		1. default -> Next
+	1. "GCC for Renesas RX: Summary of project "xxxxx"" window	
+		1. confirm -> Finish
