@@ -10,7 +10,7 @@ But now, we need to configure in manually. Following steps helps you to buildup 
 * IDE: e2 studio v730: [link](https://www.renesas.com/us/en/products/software-tools/tools/ide/e2studio.html)
 * Compiler: GCC for Renesas 4.8.4.201803-GNURX: [link](https://gcc-renesas.com/)
 
-# Create New Project at e2 studio
+# Create New Project
 
 1. execute e2 studio
 1. File -> New -> C/C++ Project
@@ -30,7 +30,7 @@ But now, we need to configure in manually. Following steps helps you to buildup 
 	1. "GCC for Renesas RX: Summary of project "<your_project>"" window	
 		1. confirm -> Finish
 
-# Update your r_bsp on e2 studio
+# Update your r_bsp
 1. delete your r_bsp from e2 studio project
 	1. Project Explorer -> "<your_project>" -> src -> smc_gen -> right click -> System Explorer
 	1. delete r_bsp folder
@@ -38,7 +38,7 @@ But now, we need to configure in manually. Following steps helps you to buildup 
 1. extract latest r_bsp_vx.xx.zip
 1. copy latest r_bsp to your e2 studio project
 
-# Add include path on e2 studio
+# Add include path
 1. Project Explorer -> "<your_project>" -> right click -> Properties 
 1. "Properties for "<your_project>"" window
 	1. C/C++ Build -> Settings -> Tool Settings -> Compiler -> Includes -> Add (file+ icon)
