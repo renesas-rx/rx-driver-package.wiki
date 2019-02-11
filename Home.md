@@ -72,5 +72,5 @@ But now, we need to configure in manually. Following steps helps you to buildup 
 
 # Update your linker script
 
-
+<a href="https://github.com/renesas-rx/rx-driver-package/wiki/data/linker_script.png" target="_blank"><img src="https://github.com/renesas-rx/rx-driver-package/wiki/data/linker_script.png" width="480px" target="_blank"></a>
 
