@@ -17,7 +17,7 @@ But now, we need to configure in manually. Following steps helps you to buildup 
 	1. "Templates for New C/C++ Project" window
 		1. Renesas RX -> GCC for Renesas RX C/C++ Executable Project -> Next
 	1. "GCC for Renesas RX: New GCC for Renesas RX Executable Project" window
-		1. Input Project name (any) -> Next
+		1. Input Project name (hereafter we call this as "<your_project>") -> Next
 	1. "GCC for Renesas RX: Select toolchain, device & debug settings" window
 		1. Select your "Target Device", you can find "Target Device" printed name on chip on your board.
 		1. Select your Configuration, basically you select "Create Hardware Debug Configuration", and choose E2 Lite (or E1). -> Next
@@ -27,5 +27,50 @@ But now, we need to configure in manually. Following steps helps you to buildup 
 		1. default -> Next
 	1. "GCC for Renesas RX: Select library generator settings" window	
 		1. default -> Next
-	1. "GCC for Renesas RX: Summary of project "xxxxx"" window	
+	1. "GCC for Renesas RX: Summary of project "<your_project>"" window	
 		1. confirm -> Finish
+
+# Update your r_bsp on e2 studio
+1. delete your r_bsp from e2 studio project
+	1. Project Explorer -> "<your_project>" -> src -> smc_gen -> right click -> System Explorer
+	1. delete r_bsp folder
+1. download latest r_bsp_vx.xx.zip from [this repository](https://github.com/renesas-rx/rx-driver-package/tree/master/FITModules)
+1. extract latest r_bsp_vx.xx.zip
+1. copy latest r_bsp to your e2 studio project
+
+# Add include path on e2 studio
+1. Project Explorer -> "<your_project>" -> right click -> Properties 
+1. "Properties for "<your_project>"" window
+	1. C/C++ Build -> Settings -> Tool Settings -> Compiler -> Includes -> Add (file+ icon)
+		1. "Add directory path" window
+			1. Workspace -> "<your_project>" -> src -> r_bsp -> OK
+			1. OK
+
+# Configure your r_bsp
+1. Project Explorer -> "<your_project>" -> smc_gen -> r_bsp -> platform.h (double click to open)
+1. remove comment out for your environment like (if you would use RX65N):
+```
+/* GENERIC_RX65N */
+#include "./board/generic_rx65n/r_bsp.h"
+```
+1. Project Explorer -> "<your_project>" -> src -> smc_gen -> r_bsp -> board -> right click -> Properties -> Resource -> Resource Filters
+1. Add Filters
+	1. Add Resouce Filter for project "<your_project>"
+		1. Filter type -> Include only
+		1. Applies to -> Folder
+		1. Filter Details -> Name, mathes, generic_rx65n
+		1. OK
+	1. Apply and close
+1. Project Explorer -> "<your_project>" -> src -> smc_gen -> r_bsp -> mcu-> right click -> Properties -> Resource -> Resource Filters
+1. Add Filters
+	1. Add Resouce Filter for project "<your_project>"
+		1. Filter type -> Include only
+		1. Applies to -> Folder
+		1. Filter Details -> Name, mathes, all|rx65n, with checking Regular expression
+		1. OK
+	1. Apply and close
+
+# Update your linker script
+
+
+
